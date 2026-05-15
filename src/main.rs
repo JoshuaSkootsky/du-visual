@@ -4,7 +4,9 @@ use crossterm::{
     terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
 };
 use ratatui::backend::CrosstermBackend;
+use ratatui::prelude::Backend;
 use ratatui::Terminal;
+use std::error::Error;
 use std::io;
 use std::path::PathBuf;
 use std::sync::mpsc;
@@ -23,7 +25,7 @@ use clap::Parser;
 
 const TARGET_FRAME_TIME: Duration = Duration::from_millis(50);
 
-fn main() -> io::Result<()> {
+fn main() -> Result<(), Box<dyn Error>> {
     let cli = Cli::parse();
 
     let target: PathBuf = PathBuf::from(&cli.path);
@@ -51,7 +53,7 @@ fn run_app<B: ratatui::backend::Backend>(
     terminal: &mut Terminal<B>,
     target: PathBuf,
     max_depth: usize,
-) -> io::Result<()> {
+) -> Result<(), Box<dyn Error>> where <B as Backend>::Error: 'static {
     let mut tui = Tui::new(target.clone());
 
     let (tx, rx) = mpsc::channel();
@@ -94,7 +96,7 @@ fn run_app<B: ratatui::backend::Backend>(
 fn run_browse_loop<B: ratatui::backend::Backend>(
     terminal: &mut Terminal<B>,
     tui: &mut Tui,
-) -> io::Result<()> {
+) -> Result<(), Box<dyn Error>> where <B as Backend>::Error: 'static {
     loop {
         let frame_start = Instant::now();
         terminal.draw(|frame| tui.render(frame))?;
