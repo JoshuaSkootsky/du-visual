@@ -3,8 +3,8 @@
 A disk usage analyzer like `du` but with a TUI progress bar built with ratatui and crossterm.
 
 [![Rust](https://img.shields.io/badge/rust-1.92%2B-blue.svg)](https://www.rust-lang.org)
-[![Dependency Status](https://deps.rs/repo/github/anomalyco/opencode/status.svg)](https://deps.rs/repo/github/anomalyco/opencode)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Dependency Status](https://deps.rs/repo/github/JoshuaSkootsky/du-visual/status.svg)](https://deps.rs/repo/github/JoshuaSkootsky/du-visual)
+[![License: Mozilla](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](https://github.com/anomalyco/opencode/blob/main/LICENSE)
 
 ## Installation
 
