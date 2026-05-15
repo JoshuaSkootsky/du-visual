@@ -26,10 +26,6 @@ impl Tui {
         }
     }
 
-    pub fn is_complete(&self) -> bool {
-        self.is_complete
-    }
-
     pub fn move_selection(&mut self, delta: isize) {
         let max = self.visible_entries().saturating_sub(1);
         let new_index = (self.selected_index as isize + delta).clamp(0, max as isize);

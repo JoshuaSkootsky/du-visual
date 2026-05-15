@@ -1,4 +1,3 @@
-use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::Arc;
@@ -74,31 +73,6 @@ impl Scanner {
         results
     }
 
-    pub fn build_tree(entries: Vec<Entry>, root: &PathBuf) -> Vec<Entry> {
-        let mut roots: Vec<Entry> = Vec::new();
-        let mut dir_map: HashMap<PathBuf, usize> = HashMap::new();
-
-        for entry in entries {
-            if entry.path.parent() == Some(root.as_path()) {
-                let idx = roots.len();
-                dir_map.insert(entry.path.clone(), idx);
-                roots.push(entry);
-            } else if let Some(parent) = entry.path.parent() {
-                if let Some(&idx) = dir_map.get(parent) {
-                    roots[idx].children.push(entry);
-                } else {
-                    let idx = roots.len();
-                    dir_map.insert(entry.path.clone(), idx);
-                    roots.push(entry);
-                }
-            } else {
-                roots.push(entry);
-            }
-        }
-
-        roots
-    }
-
     pub fn get_total_size(&self) -> u64 {
         self.total_size.load(Ordering::SeqCst)
     }
@@ -124,14 +98,14 @@ pub fn format_size(size: u64) -> String {
     const TB: u64 = GB * 1024;
 
     if size >= TB {
-        format!("{:.2}T", size as f64 / TB as f64)
+        format!("{:>.2}TB", size as f64 / TB as f64)
     } else if size >= GB {
-        format!("{:.2}G", size as f64 / GB as f64)
+        format!("{:>.2}GB", size as f64 / GB as f64)
     } else if size >= MB {
-        format!("{:.2}M", size as f64 / MB as f64)
+        format!("{:>.2}MB", size as f64 / MB as f64)
     } else if size >= KB {
-        format!("{:.2}K", size as f64 / KB as f64)
+        format!("{:>.2}KB", size as f64 / KB as f64)
     } else {
-        format!("{}B", size)
+        format!("{:>.0}B", size as f64)
     }
 }

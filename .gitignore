@@ -1,15 +1,2 @@
 /target
-**/*.rs.bak
-*~
-
-# Rust
 Cargo.lock
-**/*.rs.bak
-*.pdb
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
